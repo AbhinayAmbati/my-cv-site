@@ -11,7 +11,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { Github, Globe, Linkedin, Mail, MapPin, AppWindow, ExternalLink } from "lucide-react";
+import { Github, Linkedin, Mail, MapPin, AppWindow, ExternalLink } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -44,15 +44,17 @@ export default function Home() {
         } else {
           setError('Failed to fetch projects');
         }
-      } catch (err) {
+      } catch (error) {
         setError('Error fetching projects');
       } finally {
         setLoading(false);
       }
     };
 
-    fetchProjects();
-  }, []);
+    if (API_URL) {
+      fetchProjects();
+    }
+  }, [API_URL]);
 
   return (
     <div className="min-h-screen bg-background text-foreground py-20">
@@ -117,7 +119,7 @@ export default function Home() {
           <Separator className="mb-4" />
           <p className="text-muted-foreground leading-relaxed">
             I am a passionate Full Stack Developer skilled in building responsive and user-friendly web applications using technologies like React, Next.js, Express, and MongoDB.
-            I enjoy solving problems, writing clean code, and creating smooth user experiences. I'm always eager to learn new tools, stay updated with the latest trends, and work on projects that make a real impact.
+            I enjoy solving problems, writing clean code, and creating smooth user experiences. I&apos;m always eager to learn new tools, stay updated with the latest trends, and work on projects that make a real impact.
             Whether working alone or in a team, I focus on writing efficient, scalable, and maintainable code.
           </p>
         </section>
