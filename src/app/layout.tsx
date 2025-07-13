@@ -9,8 +9,11 @@ const geist = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "Ambati Abhinay - Full Stack Developer",
+  title: "CV | Ambati Abhinay",
   description: "Personal portfolio and CV of Ambati Abhinay, a Full Stack Developer specializing in modern web technologies.",
+  icons: {
+    icon: "/icon.svg",
+  },
 };
 
 export default function RootLayout({

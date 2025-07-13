@@ -32,10 +32,12 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  const API_URL = process.env.NEXT_PUBLIC_API_URL;
+
   useEffect(() => {
     const fetchProjects = async () => {
       try {
-        const response = await fetch('http://localhost:5000/api/projects');
+        const response = await fetch(`${API_URL}/api/projects`);
         const data = await response.json();
         if (data.success) {
           setProjects(data.data);
@@ -58,9 +60,13 @@ export default function Home() {
       <header className="relative mb-16">
         <div className="flex flex-col md:flex-row items-center gap-8">
           <div className="relative">
-            <Avatar className="w-32 h-32 border-4 border-background shadow-xl relative">
+            <Avatar className="w-35 h-44 border border-white shadow-xl relative rounded-xl">
               <AvatarFallback>AA</AvatarFallback>
-              <AvatarImage src="/your-photo.jpg" alt="Ambati Abhinay" />
+              <AvatarImage
+                src="/Abhi.png"
+                alt="Ambati Abhinay"
+                className="rounded-xl object-cover"
+              />
             </Avatar>
           </div>
           <div className="text-center md:text-left z-10">
@@ -110,9 +116,9 @@ export default function Home() {
           <h2 className="text-2xl font-bold mb-4 bg-gradient-to-r from-primary to-primary/50 bg-clip-text text-transparent">About Me</h2>
           <Separator className="mb-4" />
           <p className="text-muted-foreground leading-relaxed">
-          I am a passionate Full Stack Developer skilled in building responsive and user-friendly web applications using technologies like React, Next.js, Express, and MongoDB. 
-          I enjoy solving problems, writing clean code, and creating smooth user experiences. I'm always eager to learn new tools, stay updated with the latest trends, and work on projects that make a real impact. 
-          Whether working alone or in a team, I focus on writing efficient, scalable, and maintainable code.
+            I am a passionate Full Stack Developer skilled in building responsive and user-friendly web applications using technologies like React, Next.js, Express, and MongoDB.
+            I enjoy solving problems, writing clean code, and creating smooth user experiences. I'm always eager to learn new tools, stay updated with the latest trends, and work on projects that make a real impact.
+            Whether working alone or in a team, I focus on writing efficient, scalable, and maintainable code.
           </p>
         </section>
 
@@ -156,6 +162,81 @@ export default function Home() {
               <li className="text-muted-foreground">Stayed updated with the latest web development trends and technologies.</li>
             </CardContent>
           </Card>
+        </section>
+
+        {/* Certifications Section */}
+        <section>
+          <h2 className="text-2xl font-bold mb-4 bg-gradient-to-r from-primary to-primary/50 bg-clip-text text-transparent">Certifications</h2>
+          <Separator className="mb-4" />
+          <div className="grid gap-6 md:grid-cols-2">
+            <Card className="backdrop-blur-sm bg-card/50">
+              <CardHeader>
+                <CardTitle>AWS Cloud Practitioner</CardTitle>
+                <Badge variant="outline" className="border-primary dark:border-white">Cloud Computing</Badge>
+                <CardDescription>Issued by Amazon Web Services</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground mb-4">Comprehensive understanding of AWS Cloud concepts, services, security, architecture, pricing, and support.</p>
+                <Button variant="outline" size="sm" asChild>
+                  <Link href="https://www.credly.com/badges/de0fbcfc-9f7e-40bf-862d-4faf6bcd1266/public_url" target="_blank">
+                    <ExternalLink className="w-4 h-4 mr-2" />
+                    Verify Certificate
+                  </Link>
+                </Button>
+              </CardContent>
+            </Card>
+
+            <Card className="backdrop-blur-sm bg-card/50">
+              <CardHeader>
+                <CardTitle>MongoDB Associate Developer</CardTitle>
+                <Badge variant="outline" className="border-primary dark:border-white">Database</Badge>
+                <CardDescription>Issued by MongoDB</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground mb-4">Advanced proficiency in MongoDB, NoSQL, and modern database development practices.</p>
+                <Button variant="outline" size="sm" asChild>
+                  <Link href="https://www.credly.com/badges/cf353cf1-8da9-4623-9d15-8726fe683af2/public_url" target="_blank">
+                    <ExternalLink className="w-4 h-4 mr-2" />
+                    Verify Certificate
+                  </Link>
+                </Button>
+              </CardContent>
+            </Card>
+
+            <Card className="backdrop-blur-sm bg-card/50">
+              <CardHeader>
+                <CardTitle>Oracle Cloud Infrastructure 2024 Generative AI Certified Professional</CardTitle>
+                <Badge variant="outline" className="border-primary dark:border-white">Generative AI</Badge>
+                <CardDescription>Issued by Oracle</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground mb-4">Advanced proficiency in Generative AI, Oracle Cloud Infrastructure, and modern cloud development practices.</p>
+                <Button variant="outline" size="sm" asChild>
+                  <Link href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=62DCA3D701BD45C121590328CA075C7619E3CF5FF1425DC8009B3C889259EF03" target="_blank">
+                    <ExternalLink className="w-4 h-4 mr-2" />
+                    Verify Certificate
+                  </Link>
+                </Button>
+              </CardContent>
+            </Card>
+
+            <Card className="backdrop-blur-sm bg-card/50">
+              <CardHeader>
+                <CardTitle>Salesforce Certified AI Associate</CardTitle>
+                <Badge variant="outline" className="border-primary dark:border-white">AI</Badge>
+                <CardDescription>Issued by Salesforce</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground mb-4">Advanced proficiency in AI, Salesforce, and modern AI development practices.</p>
+                <Button variant="outline" size="sm" asChild>
+                  <Link href="https://drive.google.com/file/d/1Zq4ljneGwOFRsV3oMLkYOjCDuhhXY66M/view?usp=sharing" target="_blank">
+                    <ExternalLink className="w-4 h-4 mr-2" />
+                    Verify Certificate
+                  </Link>
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
         </section>
 
         {/* Skills Section */}
@@ -227,7 +308,7 @@ export default function Home() {
                 <Card key={project._id} className="backdrop-blur-sm bg-card/50">
                   <CardHeader>
                     <CardTitle>{project.title}</CardTitle>
-                    <CardDescription>{project.category}</CardDescription>
+                    <Badge variant="outline" className="border-primary dark:border-white">{project.category}</Badge>
                   </CardHeader>
                   <CardContent>
                     <p className="text-muted-foreground mb-4">
