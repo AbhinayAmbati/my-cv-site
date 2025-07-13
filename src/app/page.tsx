@@ -65,7 +65,7 @@ export default function Home() {
             <Avatar className="w-35 h-44 border border-black dark:border-white shadow-xl relative rounded-xl transition-transform duration-300 hover:scale-110">
               <AvatarFallback>A</AvatarFallback>
               <AvatarImage
-                src="/Abhi.png"
+                src="https://res.cloudinary.com/dzntib1h5/image/upload/v1752424707/Abhi_b7dtas.png"
                 alt="Abhinay Ambati"
                 className="rounded-xl object-cover transition-transform duration-300"
               />
