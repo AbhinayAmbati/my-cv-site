@@ -10,8 +10,8 @@ const geist = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "CV | Ambati Abhinay",
-  description: "CV of Ambati Abhinay, a Full Stack Developer specializing in modern web technologies.",
+  title: "CV | Abhinay Ambati",
+  description: "CV of Abhinay Ambati, a Full Stack Developer specializing in modern web technologies.",
   icons: {
     icon: "/icon.svg",
   },
