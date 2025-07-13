@@ -11,10 +11,47 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { Github, Globe, Linkedin, Mail, MapPin, AppWindow } from "lucide-react";
+import { Github, Globe, Linkedin, Mail, MapPin, AppWindow, ExternalLink } from "lucide-react";
 import Link from "next/link";
+import { useEffect, useState } from "react";
+
+interface Project {
+  _id: string;
+  title: string;
+  description: string;
+  shortDescription: string;
+  technologies: string[];
+  category: string;
+  demoUrl: string;
+  sourceCodeUrl: string;
+  featured: boolean;
+}
 
 export default function Home() {
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const fetchProjects = async () => {
+      try {
+        const response = await fetch('http://localhost:5000/api/projects');
+        const data = await response.json();
+        if (data.success) {
+          setProjects(data.data);
+        } else {
+          setError('Failed to fetch projects');
+        }
+      } catch (err) {
+        setError('Error fetching projects');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProjects();
+  }, []);
+
   return (
     <div className="min-h-screen bg-background text-foreground py-20">
       {/* Header Section */}
@@ -181,61 +218,48 @@ export default function Home() {
         </section>
 
         {/* Projects Section */}
-        <section>
-          <h2 className="text-2xl font-bold mb-4 bg-gradient-to-r from-primary to-primary/50 bg-clip-text text-transparent">Projects</h2>
-          <Separator className="mb-4" />
-          <div className="grid gap-6 md:grid-cols-2">
-            <Card className="backdrop-blur-sm bg-card/50">
-              <CardHeader>
-                <CardTitle>E-Commerce Platform</CardTitle>
-                <CardDescription>Full-stack web application</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground mb-4">
-                  A modern e-commerce platform with real-time inventory management
-                  and secure payment processing.
-                </p>
-                <div className="flex flex-wrap gap-2 mb-4">
-                  <Badge variant="outline">Next.js</Badge>
-                  <Badge variant="outline">Node.js</Badge>
-                  <Badge variant="outline">MongoDB</Badge>
-                  <Badge variant="outline">Stripe</Badge>
-                </div>
-                <Button variant="outline" size="sm" asChild>
-                  <Link href="https://github.com/yourusername/project1">
-                    <Github className="w-4 h-4 mr-2" />
-                    View on GitHub
-                  </Link>
-                </Button>
-              </CardContent>
-            </Card>
-
-            <Card className="backdrop-blur-sm bg-card/50">
-              <CardHeader>
-                <CardTitle>Task Management App</CardTitle>
-                <CardDescription>Collaborative project management tool</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground mb-4">
-                  A real-time task management application with team collaboration
-                  features and analytics dashboard.
-                </p>
-                <div className="flex flex-wrap gap-2 mb-4">
-                  <Badge variant="outline">React</Badge>
-                  <Badge variant="outline">Express</Badge>
-                  <Badge variant="outline">PostgreSQL</Badge>
-                  <Badge variant="outline">Socket.io</Badge>
-                </div>
-                <Button variant="outline" size="sm" asChild>
-                  <Link href="https://github.com/yourusername/project2">
-                    <Github className="w-4 h-4 mr-2" />
-                    View on GitHub
-                  </Link>
-                </Button>
-              </CardContent>
-            </Card>
-          </div>
-        </section>
+        {!loading && !error && projects.length > 0 && (
+          <section>
+            <h2 className="text-2xl font-bold mb-4 bg-gradient-to-r from-primary to-primary/50 bg-clip-text text-transparent">Projects</h2>
+            <Separator className="mb-4" />
+            <div className="grid gap-6 md:grid-cols-2">
+              {projects.map((project) => (
+                <Card key={project._id} className="backdrop-blur-sm bg-card/50">
+                  <CardHeader>
+                    <CardTitle>{project.title}</CardTitle>
+                    <CardDescription>{project.category}</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-muted-foreground mb-4">
+                      {project.shortDescription}
+                    </p>
+                    <div className="flex flex-wrap gap-2 mb-4">
+                      {project.technologies.map((tech, index) => (
+                        <Badge key={index} variant="outline">{tech}</Badge>
+                      ))}
+                    </div>
+                    <div className="flex gap-2">
+                      <Button variant="outline" size="sm" asChild>
+                        <Link href={project.sourceCodeUrl} target="_blank">
+                          <Github className="w-4 h-4 mr-2" />
+                          GitHub
+                        </Link>
+                      </Button>
+                      {project.demoUrl && (
+                        <Button variant="outline" size="sm" asChild>
+                          <Link href={project.demoUrl} target="_blank">
+                            <ExternalLink className="w-4 h-4 mr-2" />
+                            Live Demo
+                          </Link>
+                        </Button>
+                      )}
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </section>
+        )}
       </main>
     </div>
   );
