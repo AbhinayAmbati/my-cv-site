@@ -44,8 +44,8 @@ export default function Home() {
         } else {
           setError('Failed to fetch projects');
         }
-      } catch (_error) {
-        setError('Error fetching projects');
+      } catch (error) {
+        setError(`Error fetching projects: ${error instanceof Error ? error.message : 'Unknown error'}`);
       } finally {
         setLoading(false);
       }
