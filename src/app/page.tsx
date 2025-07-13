@@ -61,13 +61,13 @@ export default function Home() {
       {/* Header Section */}
       <header className="relative mb-16">
         <div className="flex flex-col md:flex-row items-center gap-8">
-          <div className="relative">
-            <Avatar className="w-35 h-44 border border-white shadow-xl relative rounded-xl">
+          <div className="relative overflow-hidden rounded-xl">
+            <Avatar className="w-35 h-44 border border-white shadow-xl relative rounded-xl transition-transform duration-300 hover:scale-110">
               <AvatarFallback>AA</AvatarFallback>
               <AvatarImage
                 src="/Abhi.png"
                 alt="Ambati Abhinay"
-                className="rounded-xl object-cover"
+                className="rounded-xl object-cover transition-transform duration-300"
               />
             </Avatar>
           </div>
