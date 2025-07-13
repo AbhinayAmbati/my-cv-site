@@ -120,3 +120,33 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Add smooth transitions for theme changes */
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+* {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 0.5s;
+}
+
+.bg-card,
+.bg-popover,
+.bg-background,
+.bg-muted,
+.bg-accent,
+[class*='hover:bg-'],
+[class*='bg-opacity'],
+.border,
+[class*='border-'],
+.text-foreground,
+.text-muted-foreground,
+.text-card-foreground {
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}

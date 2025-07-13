@@ -11,17 +11,16 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { Github, Globe, Linkedin, Mail } from "lucide-react";
+import { Github, Globe, Linkedin, Mail, MapPin } from "lucide-react";
 import Link from "next/link";
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-background text-foreground py-20">
-      {/* Header Section with gradient background */}
-      <header className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-primary/10 via-primary/5 to-background p-8 md:p-12 mb-16">
+      {/* Header Section */}
+      <header className="relative mb-16">
         <div className="flex flex-col md:flex-row items-center gap-8">
           <div className="relative">
-            <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-primary/10 rounded-full blur-3xl" />
             <Avatar className="w-32 h-32 border-4 border-background shadow-xl relative">
               <AvatarFallback>AA</AvatarFallback>
               <AvatarImage src="/your-photo.jpg" alt="Ambati Abhinay" />
@@ -31,8 +30,12 @@ export default function Home() {
             <h1 className="text-4xl font-bold mb-2 bg-gradient-to-r from-primary to-primary/50 bg-clip-text text-transparent">
               Ambati Abhinay
             </h1>
-            <p className="text-xl text-muted-foreground mb-4">
+            <p className="text-xl text-muted-foreground mb-2">
               Full Stack Developer & Freelancer
+            </p>
+            <p className="flex items-center justify-center md:justify-start gap-2 text-muted-foreground mb-4">
+              <MapPin className="w-4 h-4" />
+              Guntur, Andhra Pradesh, India
             </p>
             <div className="flex gap-4 flex-wrap justify-center md:justify-start">
               <Button variant="outline" size="sm" className="backdrop-blur-sm bg-background/50" asChild>
@@ -60,7 +63,7 @@ export default function Home() {
 
       <main className="space-y-16">
         {/* About Me Section */}
-        <section className="bg-muted/50 rounded-3xl p-8">
+        <section>
           <h2 className="text-2xl font-bold mb-4 bg-gradient-to-r from-primary to-primary/50 bg-clip-text text-transparent">About Me</h2>
           <Separator className="mb-4" />
           <p className="text-muted-foreground leading-relaxed">
@@ -91,7 +94,7 @@ export default function Home() {
         </section>
 
         {/* Education Section */}
-        <section className="bg-muted/50 rounded-3xl p-8">
+        <section>
           <h2 className="text-2xl font-bold mb-4 bg-gradient-to-r from-primary to-primary/50 bg-clip-text text-transparent">Education</h2>
           <Separator className="mb-4" />
           <Card className="backdrop-blur-sm bg-card/50">
@@ -144,7 +147,7 @@ export default function Home() {
         </section>
 
         {/* Projects Section */}
-        <section className="bg-muted/50 rounded-3xl p-8">
+        <section>
           <h2 className="text-2xl font-bold mb-4 bg-gradient-to-r from-primary to-primary/50 bg-clip-text text-transparent">Projects</h2>
           <Separator className="mb-4" />
           <div className="grid gap-6 md:grid-cols-2">
