@@ -66,14 +66,14 @@ export default function Home() {
               <AvatarFallback>A</AvatarFallback>
               <AvatarImage
                 src="/Abhi.png"
-                alt="Ambati Abhinay"
+                alt="Abhinay Ambati"
                 className="rounded-xl object-cover transition-transform duration-300"
               />
             </Avatar>
           </div>
           <div className="text-center md:text-left z-10 w-full md:w-auto">
             <h1 className="text-3xl md:text-4xl font-bold mb-2 bg-gradient-to-r from-primary to-primary/50 bg-clip-text text-transparent">
-              Ambati Abhinay
+              Abhinay Ambati
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-2">
               Full Stack Developer & Freelancer
