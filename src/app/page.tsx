@@ -44,7 +44,7 @@ export default function Home() {
         } else {
           setError('Failed to fetch projects');
         }
-      } catch (error) {
+      } catch (_error) {
         setError('Error fetching projects');
       } finally {
         setLoading(false);
