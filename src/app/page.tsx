@@ -62,7 +62,7 @@ export default function Home() {
       <header className="relative mb-16">
         <div className="flex flex-col md:flex-row items-center gap-8">
           <div className="relative flex justify-center overflow-hidden rounded-xl w-full max-w-[200px] md:w-auto mx-auto md:mx-0">
-            <Avatar className="w-35 h-44 border border-white shadow-xl relative rounded-xl transition-transform duration-300 hover:scale-110">
+            <Avatar className="w-35 h-44 border border-black dark:border-white shadow-xl relative rounded-xl transition-transform duration-300 hover:scale-110">
               <AvatarFallback>A</AvatarFallback>
               <AvatarImage
                 src="/Abhi.png"

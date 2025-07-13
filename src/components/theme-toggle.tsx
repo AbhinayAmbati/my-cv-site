@@ -12,7 +12,7 @@ export function ThemeToggle() {
     <Button
       variant="outline"
       size="icon"
-      className="fixed top-4 right-4 backdrop-blur-sm bg-background/50 transition-all duration-500"
+      className="fixed top-4 right-4 backdrop-blur-sm bg-background/50 transition-all duration-500 cursor-pointer"
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
     >
       <Sun className="absolute h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all duration-500 dark:rotate-45 dark:scale-0" />
