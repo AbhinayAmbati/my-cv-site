@@ -1,103 +1,205 @@
-import Image from "next/image";
+"use client";
+
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
+import { Github, Globe, Linkedin, Mail } from "lucide-react";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm/6 text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-[family-name:var(--font-geist-mono)] font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="min-h-screen bg-background text-foreground py-20">
+      {/* Header Section with gradient background */}
+      <header className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-primary/10 via-primary/5 to-background p-8 md:p-12 mb-16">
+        <div className="flex flex-col md:flex-row items-center gap-8">
+          <div className="relative">
+            <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-primary/10 rounded-full blur-3xl" />
+            <Avatar className="w-32 h-32 border-4 border-background shadow-xl relative">
+              <AvatarFallback>AA</AvatarFallback>
+              <AvatarImage src="/your-photo.jpg" alt="Ambati Abhinay" />
+            </Avatar>
+          </div>
+          <div className="text-center md:text-left z-10">
+            <h1 className="text-4xl font-bold mb-2 bg-gradient-to-r from-primary to-primary/50 bg-clip-text text-transparent">
+              Ambati Abhinay
+            </h1>
+            <p className="text-xl text-muted-foreground mb-4">
+              Full Stack Developer & Freelancer
+            </p>
+            <div className="flex gap-4 flex-wrap justify-center md:justify-start">
+              <Button variant="outline" size="sm" className="backdrop-blur-sm bg-background/50" asChild>
+                <Link href="https://github.com/yourusername" target="_blank">
+                  <Github className="w-4 h-4 mr-2" />
+                  GitHub
+                </Link>
+              </Button>
+              <Button variant="outline" size="sm" className="backdrop-blur-sm bg-background/50" asChild>
+                <Link href="https://linkedin.com/in/yourusername" target="_blank">
+                  <Linkedin className="w-4 h-4 mr-2" />
+                  LinkedIn
+                </Link>
+              </Button>
+              <Button variant="outline" size="sm" className="backdrop-blur-sm bg-background/50" asChild>
+                <Link href="mailto:your.email@example.com">
+                  <Mail className="w-4 h-4 mr-2" />
+                  Email
+                </Link>
+              </Button>
+            </div>
+          </div>
         </div>
+      </header>
+
+      <main className="space-y-16">
+        {/* About Me Section */}
+        <section className="bg-muted/50 rounded-3xl p-8">
+          <h2 className="text-2xl font-bold mb-4 bg-gradient-to-r from-primary to-primary/50 bg-clip-text text-transparent">About Me</h2>
+          <Separator className="mb-4" />
+          <p className="text-muted-foreground leading-relaxed">
+            I am a passionate Full Stack Developer with expertise in modern web technologies.
+            My journey in software development has equipped me with strong problem-solving
+            skills and a keen eye for detail. I specialize in creating efficient,
+            scalable, and user-friendly applications that make a difference.
+          </p>
+        </section>
+
+        {/* Work Experience Section */}
+        <section>
+          <h2 className="text-2xl font-bold mb-4 bg-gradient-to-r from-primary to-primary/50 bg-clip-text text-transparent">Work Experience</h2>
+          <Separator className="mb-4" />
+          <Card className="backdrop-blur-sm bg-card/50">
+            <CardHeader>
+              <CardTitle>Freelance Developer</CardTitle>
+              <CardDescription>2022 - Present</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <ul className="list-disc list-inside space-y-2 text-muted-foreground">
+                <li>Developed custom web applications for various clients</li>
+                <li>Implemented responsive designs and modern UI/UX practices</li>
+                <li>Utilized technologies: React, Next.js, Node.js, MongoDB</li>
+              </ul>
+            </CardContent>
+          </Card>
+        </section>
+
+        {/* Education Section */}
+        <section className="bg-muted/50 rounded-3xl p-8">
+          <h2 className="text-2xl font-bold mb-4 bg-gradient-to-r from-primary to-primary/50 bg-clip-text text-transparent">Education</h2>
+          <Separator className="mb-4" />
+          <Card className="backdrop-blur-sm bg-card/50">
+            <CardHeader>
+              <CardTitle>K L University</CardTitle>
+              <CardDescription>Bachelor of Technology</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <p className="text-muted-foreground">2020 - 2024</p>
+            </CardContent>
+          </Card>
+        </section>
+
+        {/* Skills Section */}
+        <section>
+          <h2 className="text-2xl font-bold mb-4 bg-gradient-to-r from-primary to-primary/50 bg-clip-text text-transparent">Skills</h2>
+          <Separator className="mb-4" />
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="bg-muted/50 rounded-xl p-6">
+              <h3 className="font-semibold mb-4">Frontend</h3>
+              <div className="flex flex-wrap gap-2">
+                <Badge variant="secondary">React</Badge>
+                <Badge variant="secondary">Next.js</Badge>
+                <Badge variant="secondary">TypeScript</Badge>
+                <Badge variant="secondary">Tailwind CSS</Badge>
+                <Badge variant="secondary">HTML5/CSS3</Badge>
+              </div>
+            </div>
+            <div className="bg-muted/50 rounded-xl p-6">
+              <h3 className="font-semibold mb-4">Backend</h3>
+              <div className="flex flex-wrap gap-2">
+                <Badge variant="secondary">Node.js</Badge>
+                <Badge variant="secondary">Express</Badge>
+                <Badge variant="secondary">MongoDB</Badge>
+                <Badge variant="secondary">PostgreSQL</Badge>
+                <Badge variant="secondary">REST APIs</Badge>
+              </div>
+            </div>
+            <div className="bg-muted/50 rounded-xl p-6">
+              <h3 className="font-semibold mb-4">Tools & Others</h3>
+              <div className="flex flex-wrap gap-2">
+                <Badge variant="secondary">Git</Badge>
+                <Badge variant="secondary">Docker</Badge>
+                <Badge variant="secondary">AWS</Badge>
+                <Badge variant="secondary">Jest</Badge>
+                <Badge variant="secondary">CI/CD</Badge>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Projects Section */}
+        <section className="bg-muted/50 rounded-3xl p-8">
+          <h2 className="text-2xl font-bold mb-4 bg-gradient-to-r from-primary to-primary/50 bg-clip-text text-transparent">Projects</h2>
+          <Separator className="mb-4" />
+          <div className="grid gap-6 md:grid-cols-2">
+            <Card className="backdrop-blur-sm bg-card/50">
+              <CardHeader>
+                <CardTitle>E-Commerce Platform</CardTitle>
+                <CardDescription>Full-stack web application</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground mb-4">
+                  A modern e-commerce platform with real-time inventory management
+                  and secure payment processing.
+                </p>
+                <div className="flex flex-wrap gap-2 mb-4">
+                  <Badge variant="outline">Next.js</Badge>
+                  <Badge variant="outline">Node.js</Badge>
+                  <Badge variant="outline">MongoDB</Badge>
+                  <Badge variant="outline">Stripe</Badge>
+                </div>
+                <Button variant="outline" size="sm" asChild>
+                  <Link href="https://github.com/yourusername/project1">
+                    <Github className="w-4 h-4 mr-2" />
+                    View on GitHub
+                  </Link>
+                </Button>
+              </CardContent>
+            </Card>
+
+            <Card className="backdrop-blur-sm bg-card/50">
+              <CardHeader>
+                <CardTitle>Task Management App</CardTitle>
+                <CardDescription>Collaborative project management tool</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground mb-4">
+                  A real-time task management application with team collaboration
+                  features and analytics dashboard.
+                </p>
+                <div className="flex flex-wrap gap-2 mb-4">
+                  <Badge variant="outline">React</Badge>
+                  <Badge variant="outline">Express</Badge>
+                  <Badge variant="outline">PostgreSQL</Badge>
+                  <Badge variant="outline">Socket.io</Badge>
+                </div>
+                <Button variant="outline" size="sm" asChild>
+                  <Link href="https://github.com/yourusername/project2">
+                    <Github className="w-4 h-4 mr-2" />
+                    View on GitHub
+                  </Link>
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
     </div>
   );
 }
