@@ -39,25 +39,25 @@ export default function Home() {
             </p>
             <div className="flex gap-4 flex-wrap justify-center md:justify-start">
               <Button variant="outline" size="sm" className="backdrop-blur-sm bg-background/50" asChild>
-                <Link href="https://portfolio.abhinayambati.com" target="_blank">
+                <Link href="https://www.abhinayambati.codes" target="_blank">
                   <AppWindow className="w-4 h-4 mr-2" />
                   Portfolio
                 </Link>
               </Button>
               <Button variant="outline" size="sm" className="backdrop-blur-sm bg-background/50" asChild>
-                <Link href="https://github.com/yourusername" target="_blank">
+                <Link href="https://github.com/AbhinayAmbati" target="_blank">
                   <Github className="w-4 h-4 mr-2" />
                   GitHub
                 </Link>
               </Button>
               <Button variant="outline" size="sm" className="backdrop-blur-sm bg-background/50" asChild>
-                <Link href="https://linkedin.com/in/yourusername" target="_blank">
+                <Link href="https://linkedin.com/in/abhinay-ambati" target="_blank">
                   <Linkedin className="w-4 h-4 mr-2" />
                   LinkedIn
                 </Link>
               </Button>
               <Button variant="outline" size="sm" className="backdrop-blur-sm bg-background/50" asChild>
-                <Link href="mailto:your.email@example.com">
+                <Link href="mailto:abhinayambati4@gmail.com">
                   <Mail className="w-4 h-4 mr-2" />
                   Email
                 </Link>
@@ -73,10 +73,9 @@ export default function Home() {
           <h2 className="text-2xl font-bold mb-4 bg-gradient-to-r from-primary to-primary/50 bg-clip-text text-transparent">About Me</h2>
           <Separator className="mb-4" />
           <p className="text-muted-foreground leading-relaxed">
-            I am a passionate Full Stack Developer with expertise in modern web technologies.
-            My journey in software development has equipped me with strong problem-solving
-            skills and a keen eye for detail. I specialize in creating efficient,
-            scalable, and user-friendly applications that make a difference.
+          I am a passionate Full Stack Developer skilled in building responsive and user-friendly web applications using technologies like React, Next.js, Express, and MongoDB. 
+          I enjoy solving problems, writing clean code, and creating smooth user experiences. I'm always eager to learn new tools, stay updated with the latest trends, and work on projects that make a real impact. 
+          Whether working alone or in a team, I focus on writing efficient, scalable, and maintainable code.
           </p>
         </section>
 
@@ -87,13 +86,16 @@ export default function Home() {
           <Card className="backdrop-blur-sm bg-card/50">
             <CardHeader>
               <CardTitle>Freelance Developer</CardTitle>
-              <CardDescription>2022 - Present</CardDescription>
+              <CardDescription>2024 - Present</CardDescription>
             </CardHeader>
             <CardContent>
               <ul className="list-disc list-inside space-y-2 text-muted-foreground">
-                <li>Developed custom web applications for various clients</li>
-                <li>Implemented responsive designs and modern UI/UX practices</li>
-                <li>Utilized technologies: React, Next.js, Node.js, MongoDB</li>
+                <li>Built fully responsive, custom web applications tailored to client needs across various industries.</li>
+                <li>Designed and developed intuitive user interfaces using React, Tailwind CSS, and modern design principles.</li>
+                <li>Created secure RESTful APIs and backend systems using Node.js, Express, and MongoDB.</li>
+                <li>Integrated third-party services like payment gateways, email services, and cloud storage (e.g., Cloudinary).</li>
+                <li>Implemented authentication systems, admin dashboards, and role-based access controls.</li>
+                <li>Implemented JWT-based authentication and authorization for secure user sessions.</li>
               </ul>
             </CardContent>
           </Card>
@@ -105,11 +107,16 @@ export default function Home() {
           <Separator className="mb-4" />
           <Card className="backdrop-blur-sm bg-card/50">
             <CardHeader>
-              <CardTitle>K L University</CardTitle>
-              <CardDescription>Bachelor of Technology</CardDescription>
+              <CardTitle>Bachelor of Technology (B.Tech) – Computer Science and Engineering</CardTitle>
+              <CardDescription>KL University, Andhra Pradesh</CardDescription>
+              <CardDescription>2023 - 2027</CardDescription>
             </CardHeader>
             <CardContent>
-              <p className="text-muted-foreground">2020 - 2024</p>
+              <li className="text-muted-foreground">Gained a strong foundation in computer science: Data Structures, Algorithms, DBMS, OS, and OOP.</li>
+              <li className="text-muted-foreground">Developed a deep understanding of software development principles and best practices.</li>
+              <li className="text-muted-foreground">Worked on real-world projects, gaining hands-on experience in full-stack development.</li>
+              <li className="text-muted-foreground">Collaborated with clients to deliver high-quality, user-friendly web applications.</li>
+              <li className="text-muted-foreground">Stayed updated with the latest web development trends and technologies.</li>
             </CardContent>
           </Card>
         </section>
@@ -118,37 +125,58 @@ export default function Home() {
         <section>
           <h2 className="text-2xl font-bold mb-4 bg-gradient-to-r from-primary to-primary/50 bg-clip-text text-transparent">Skills</h2>
           <Separator className="mb-4" />
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="bg-muted/50 rounded-xl p-6">
-              <h3 className="font-semibold mb-4">Frontend</h3>
-              <div className="flex flex-wrap gap-2">
-                <Badge variant="secondary">React</Badge>
-                <Badge variant="secondary">Next.js</Badge>
-                <Badge variant="secondary">TypeScript</Badge>
-                <Badge variant="secondary">Tailwind CSS</Badge>
-                <Badge variant="secondary">HTML5/CSS3</Badge>
-              </div>
-            </div>
-            <div className="bg-muted/50 rounded-xl p-6">
-              <h3 className="font-semibold mb-4">Backend</h3>
-              <div className="flex flex-wrap gap-2">
-                <Badge variant="secondary">Node.js</Badge>
-                <Badge variant="secondary">Express</Badge>
-                <Badge variant="secondary">MongoDB</Badge>
-                <Badge variant="secondary">PostgreSQL</Badge>
-                <Badge variant="secondary">REST APIs</Badge>
-              </div>
-            </div>
-            <div className="bg-muted/50 rounded-xl p-6">
-              <h3 className="font-semibold mb-4">Tools & Others</h3>
-              <div className="flex flex-wrap gap-2">
-                <Badge variant="secondary">Git</Badge>
-                <Badge variant="secondary">Docker</Badge>
-                <Badge variant="secondary">AWS</Badge>
-                <Badge variant="secondary">Jest</Badge>
-                <Badge variant="secondary">CI/CD</Badge>
-              </div>
-            </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <Card className="backdrop-blur-sm bg-card/50">
+              <CardHeader>
+                <CardTitle className="text-lg">Frontend</CardTitle>
+              </CardHeader>
+              <CardContent className="flex flex-wrap gap-2">
+                <Badge variant="outline" className="border-primary dark:border-white">React</Badge>
+                <Badge variant="outline" className="border-primary dark:border-white">Next.js</Badge>
+                <Badge variant="outline" className="border-primary dark:border-white">TypeScript</Badge>
+                <Badge variant="outline" className="border-primary dark:border-white">Tailwind CSS</Badge>
+                <Badge variant="outline" className="border-primary dark:border-white">HTML5/CSS3</Badge>
+              </CardContent>
+            </Card>
+
+            <Card className="backdrop-blur-sm bg-card/50">
+              <CardHeader>
+                <CardTitle className="text-lg">Backend</CardTitle>
+              </CardHeader>
+              <CardContent className="flex flex-wrap gap-2">
+                <Badge variant="outline" className="border-primary dark:border-white">Spring Boot</Badge>
+                <Badge variant="outline" className="border-primary dark:border-white">Node.js</Badge>
+                <Badge variant="outline" className="border-primary dark:border-white">Express</Badge>
+                <Badge variant="outline" className="border-primary dark:border-white">REST APIs</Badge>
+              </CardContent>
+            </Card>
+
+            <Card className="backdrop-blur-sm bg-card/50">
+              <CardHeader>
+                <CardTitle className="text-lg">Database</CardTitle>
+              </CardHeader>
+              <CardContent className="flex flex-wrap gap-2">
+                <Badge variant="outline" className="border-primary dark:border-white">MongoDB</Badge>
+                <Badge variant="outline" className="border-primary dark:border-white">PostgreSQL</Badge>
+                <Badge variant="outline" className="border-primary dark:border-white">MySQL</Badge>
+                <Badge variant="outline" className="border-primary dark:border-white">Firebase</Badge>
+              </CardContent>
+            </Card>
+
+            <Card className="backdrop-blur-sm bg-card/50">
+              <CardHeader>
+                <CardTitle className="text-lg">Tools & Others</CardTitle>
+              </CardHeader>
+              <CardContent className="flex flex-wrap gap-2">
+                <Badge variant="outline" className="border-primary dark:border-white">Git</Badge>
+                <Badge variant="outline" className="border-primary dark:border-white">VS Code</Badge>
+                <Badge variant="outline" className="border-primary dark:border-white">AWS</Badge>
+                <Badge variant="outline" className="border-primary dark:border-white">IntelliJ IDEA</Badge>
+                <Badge variant="outline" className="border-primary dark:border-white">Postman</Badge>
+                <Badge variant="outline" className="border-primary dark:border-white">Figma</Badge>
+
+              </CardContent>
+            </Card>
           </div>
         </section>
 
