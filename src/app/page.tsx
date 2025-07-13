@@ -11,7 +11,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { Github, Globe, Linkedin, Mail, MapPin } from "lucide-react";
+import { Github, Globe, Linkedin, Mail, MapPin, AppWindow } from "lucide-react";
 import Link from "next/link";
 
 export default function Home() {
@@ -38,6 +38,12 @@ export default function Home() {
               Guntur, Andhra Pradesh, India
             </p>
             <div className="flex gap-4 flex-wrap justify-center md:justify-start">
+              <Button variant="outline" size="sm" className="backdrop-blur-sm bg-background/50" asChild>
+                <Link href="https://portfolio.abhinayambati.com" target="_blank">
+                  <AppWindow className="w-4 h-4 mr-2" />
+                  Portfolio
+                </Link>
+              </Button>
               <Button variant="outline" size="sm" className="backdrop-blur-sm bg-background/50" asChild>
                 <Link href="https://github.com/yourusername" target="_blank">
                   <Github className="w-4 h-4 mr-2" />
